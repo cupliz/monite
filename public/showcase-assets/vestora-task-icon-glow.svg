@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="110.618" height="108.517" viewBox="0 0 110.618 108.517" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1171277681">
+<g id="Vector" filter="url(#filter0_f_0_823)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M61.2321 31.9904C64.2509 29.1095 66.7913 25.6711 70.8641 24.7629C76.0243 23.6123 82.8945 22.2021 86.0264 26.4616C89.19 30.7644 83.9738 36.3308 83.2613 41.6237C82.7252 45.6064 84.3461 49.6591 82.4285 53.1906C79.7579 58.1091 76.4455 64.8246 70.8605 64.4621C65.242 64.0975 64.1466 56.2348 60.7026 51.7807C58.0254 48.3184 53.082 45.9961 53.1991 41.621C53.3153 37.2768 58.0882 34.9906 61.2321 31.9904Z" fill="#8C8A51"/>
+</g>
+<g id="Vector_2" filter="url(#filter1_f_0_823)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M32.9603 50.1726C36.0943 47.1818 38.7316 43.6122 42.9599 42.6694C48.317 41.4748 55.4493 40.0109 58.7007 44.4329C61.9851 48.8998 56.5698 54.6787 55.8301 60.1736C55.2736 64.3082 56.9563 68.5156 54.9656 72.1819C52.193 77.2881 48.7543 84.2598 42.9561 83.8835C37.1232 83.505 35.986 75.3423 32.4106 70.7182C29.6312 67.1237 24.4992 64.7128 24.6207 60.1708C24.7414 55.6608 29.6964 53.2874 32.9603 50.1726Z" fill="#FBFC85"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_823" x="29.615" y="9.53674e-07" width="81.0031" height="88.0582" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="11.791" result="effect1_foregroundBlur_0_823"/>
+</filter>
+<filter id="filter1_f_0_823" x="9.53674e-07" y="16.8248" width="84.3676" height="91.6919" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="12.3093" result="effect1_foregroundBlur_0_823"/>
+</filter>
+</defs>
+</svg>

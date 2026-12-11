@@ -1,0 +1,20 @@
+---
+import WorksNotFound from '../components/WorksNotFound';
+import '../styles/works-404.css';
+
+Astro.response.status = 404;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Page not found – monite.id</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/showcase-assets/works.css" />
+  </head>
+  <body>
+    <WorksNotFound />
+  </body>
+</html>

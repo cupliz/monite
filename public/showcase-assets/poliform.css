@@ -1,0 +1,162 @@
+/*
+  Poliform motion layer.
+  The cid-* sections keep their layout in inline per-section styles that load after this file,
+  so every rule here is scoped with body.poliform to win on specificity.
+*/
+
+body.poliform {
+  --cid-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* intro: header and hero background */
+body.poliform .cid-header__logo,
+body.poliform .cid-header__links a {
+  animation: cid-drop .8s var(--cid-ease) backwards;
+}
+body.poliform .cid-header__links a:nth-child(1) { animation-delay: .1s; }
+body.poliform .cid-header__links a:nth-child(2) { animation-delay: .18s; }
+body.poliform .cid-header__links a:nth-child(3) { animation-delay: .26s; }
+body.poliform .cid-header__links a:nth-child(4) { animation-delay: .34s; }
+body.poliform .cid-header__links a:nth-child(5) { animation-delay: .42s; }
+body.poliform .cid-hero__bg img { animation: cid-hero-zoom 2.4s var(--cid-ease) backwards; }
+body.poliform .cid-hero__play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .75);
+  pointer-events: none;
+  animation: cid-pulse 2.4s ease-out infinite;
+}
+
+@keyframes cid-drop { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes cid-hero-zoom { from { transform: scale(1.1); } }
+@keyframes cid-pulse {
+  from { opacity: .8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+
+/* header links */
+body.poliform .cid-header__links a { position: relative; }
+body.poliform .cid-header__links a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .35s var(--cid-ease);
+}
+body.poliform .cid-header__links a:hover::after,
+body.poliform .cid-header__links a:focus-visible::after { transform: scaleX(1); }
+
+/* buttons */
+body.poliform .cid-btn {
+  transition: opacity .2s ease, transform .3s var(--cid-ease), box-shadow .3s ease;
+}
+body.poliform .cid-btn:hover,
+body.poliform .cid-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(26, 21, 18, .18);
+}
+body.poliform .cid-btn:active { transform: translateY(0); box-shadow: none; }
+body.poliform .cid-btn .arr,
+body.poliform .cid-circle-btn span {
+  display: inline-block;
+  transition: transform .35s var(--cid-ease);
+}
+body.poliform .cid-btn:hover .arr,
+body.poliform .cid-btn:focus-visible .arr { transform: translateX(4px); }
+
+body.poliform .cid-circle-btn { transition: transform .35s var(--cid-ease), background-color .3s ease; }
+body.poliform .cid-circle-btn:hover span,
+body.poliform .cid-circle-btn:focus-visible span,
+body.poliform .cid-card:hover .cid-circle-btn span { transform: translate(2px, -2px); }
+body.poliform .cid-hero__play { transition: transform .35s var(--cid-ease), box-shadow .35s ease; }
+body.poliform .cid-hero__play:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+
+/* tags */
+body.poliform .cid-tag { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+body.poliform .cid-notch-row .cid-tag:hover,
+body.poliform .cid-side-card--light .cid-tag:hover {
+  background: #1a1512;
+  border-color: #1a1512;
+  color: #fff;
+}
+body.poliform .cid-side-overlay .cid-tag:hover { background: rgba(255, 255, 255, .22); }
+
+/* cards */
+body.poliform .cid-side-card--light {
+  transition: transform .45s var(--cid-ease), box-shadow .45s ease;
+}
+body.poliform .cid-side-card--light:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(26, 21, 18, .1);
+}
+body.poliform .cid-card__label { transition: transform .5s var(--cid-ease); }
+body.poliform .cid-card:hover .cid-card__label { transform: translateY(-4px); }
+body.poliform .cid-card__shade { transition: opacity .5s ease; }
+body.poliform .cid-card:hover .cid-card__shade { opacity: .85; }
+
+/* images */
+body.poliform .cid-card img,
+body.poliform .cid-minimal__photo > img,
+body.poliform .cid-side-card--img > img,
+body.poliform .cid-timeless__img img,
+body.poliform .cid-footer__img img,
+body.poliform .cid-hero__video img {
+  transition: transform 1.1s var(--cid-ease);
+}
+body.poliform .cid-card:hover img,
+body.poliform .cid-minimal__photo:hover > img,
+body.poliform .cid-side-card--img:hover > img,
+body.poliform .cid-timeless__img:hover img,
+body.poliform .cid-footer__img:hover img,
+body.poliform .cid-hero__video:hover img { transform: scale(1.06); }
+
+/* stats */
+body.poliform .cid-stat__num { font-variant-numeric: tabular-nums; }
+
+/* footer */
+body.poliform .cid-footer__col a { transition: color .2s ease, transform .3s var(--cid-ease); }
+body.poliform .cid-footer__col a:hover,
+body.poliform .cid-footer__col a:focus-visible { transform: translateX(4px); }
+
+/* scroll reveal, classes are added by poliform.js */
+body.poliform .cid-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .9s ease, transform 1.1s var(--cid-ease);
+  transition-delay: var(--cid-d, 0s);
+}
+body.poliform .cid-reveal img {
+  transform: scale(1.14);
+  transition: transform 1.1s var(--cid-ease);
+  transition-delay: var(--cid-d, 0s);
+}
+body.poliform .cid-reveal.is-in { opacity: 1; transform: none; }
+body.poliform .cid-reveal.is-in img { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.poliform *,
+  body.poliform *::before,
+  body.poliform *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  body.poliform .cid-btn:hover,
+  body.poliform .cid-btn:focus-visible,
+  body.poliform .cid-btn:hover .arr,
+  body.poliform .cid-side-card--light:hover,
+  body.poliform .cid-card:hover .cid-card__label,
+  body.poliform .cid-footer__col a:hover,
+  body.poliform .cid-card:hover img,
+  body.poliform .cid-minimal__photo:hover > img,
+  body.poliform .cid-side-card--img:hover > img,
+  body.poliform .cid-timeless__img:hover img,
+  body.poliform .cid-footer__img:hover img,
+  body.poliform .cid-hero__video:hover img { transform: none; }
+  body.poliform .cid-hero__play::after { display: none; }
+}

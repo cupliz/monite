@@ -1,0 +1,51 @@
+---
+import type { ComponentType } from 'react';
+
+interface Showcase {
+  title: string;
+  htmlClass: string;
+  bodyClass: string;
+  PageHead: ComponentType;
+  default: ComponentType;
+}
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<Showcase>('../components/showcase/*.tsx', { eager: true });
+
+  return Object.entries(pages).map(([path, page]) => ({
+    params: { showcase: path.split('/').at(-1)!.replace(/\.tsx$/, '') },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { default: Page, PageHead, title, htmlClass, bodyClass } = page;
+---
+
+<!doctype html>
+<html lang="en" class={htmlClass || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <PageHead />
+  </head>
+  <body class={bodyClass || undefined}>
+    <Page />
+    <script>
+      document.addEventListener('submit', (event) => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-preview-form')) return;
+
+        event.preventDefault();
+        let status = form.querySelector('[role="status"]');
+        if (!status) {
+          status = document.createElement('p');
+          status.setAttribute('role', 'status');
+          form.append(status);
+        }
+        status.textContent = 'This form is a preview. Your information was not sent.';
+      });
+    </script>
+  </body>
+</html>
